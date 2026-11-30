@@ -79,12 +79,26 @@
   }
 
   /* ---------- 근무자 필터 ---------- */
-  .filters{
+  .filters-bar{
     max-width:1060px;margin:0 auto;padding:10px 16px 2px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .filters{
+    flex:1 1 auto;min-width:0;
     display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
     -webkit-overflow-scrolling:touch;
   }
   .filters::-webkit-scrollbar{display:none}
+  .manage-btn{
+    flex:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+    border:1px solid #E7C9B5;background:#FFF4EC;color:var(--brand-ink);
+    border-radius:999px;padding:7px 12px;min-height:36px;
+    font-size:12.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+    box-shadow:0 1px 2px rgba(104,64,40,.05);
+    transition:background .15s,border-color .15s;
+  }
+  .manage-btn .gear{font-size:12.5px;line-height:1}
+  .manage-btn:active{background:#FFE7D8;border-color:#DDA98C}
   .chip{
     flex:none;display:inline-flex;align-items:center;gap:6px;
     border:1px solid var(--line);background:#fff;border-radius:999px;
@@ -202,7 +216,7 @@
     .detail .s-ico img{width:46px;height:46px}
   }
   @media (min-width:1100px){
-    .topbar-inner,.filters,main,.foot{max-width:1200px}
+    .topbar-inner,.filters-bar,main,.foot{max-width:1200px}
   }
   .addbtn:active{background:#FFF1E7;border-color:#DDA98C}
 
@@ -317,6 +331,38 @@
     display:flex;flex-direction:column;gap:8px}
   .danger-zone .note{margin:0 0 2px;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.5}
 
+  /* ---------- 근무자 관리 ---------- */
+  .overlay.top{z-index:80}
+  .sheet-lead{margin:0 0 12px;font-size:12.5px;color:#6B564A;font-weight:600;line-height:1.55}
+  .sheet-lead b{color:var(--brand-ink);font-weight:800}
+  .staff-list{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+  .staff-row{
+    display:flex;align-items:center;gap:8px;padding:8px 9px;
+    border:1px solid var(--line);border-radius:14px;background:#FFFDFB;
+  }
+  .staff-row .dot{width:12px;height:12px;border-radius:50%;background:var(--c,#ccc);flex:none}
+  .staff-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .staff-name-input{
+    width:100%;font:inherit;font-size:15px;font-weight:800;color:var(--ink);
+    padding:7px 10px;min-height:40px;border:1px solid #EFE0D3;border-radius:10px;background:#fff;
+  }
+  .staff-name-input:focus{outline:2px solid rgba(226,85,47,.3);outline-offset:1px;border-color:#E8A88D}
+  .staff-meta{font-size:11px;color:var(--muted);font-weight:700;padding-left:2px}
+  .staff-color{
+    flex:none;width:38px;height:38px;min-height:0;padding:2px;border:1px solid #EBD9C9;
+    border-radius:11px;background:#fff;cursor:pointer;
+  }
+  .staff-del{
+    flex:none;min-height:40px;padding:0 10px;border:1px solid #F0C9C0;background:#FFF7F5;
+    color:#B3261E;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;
+  }
+  .staff-del:active{background:#FFE9E4}
+  .staff-add{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+  .staff-add input{flex:1 1 auto;min-width:0}
+  .staff-add .btn{flex:none;width:auto;min-height:48px;padding:0 14px;font-size:14px}
+  .opt-note{margin:-2px 0 6px;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.5}
+  .opt-note b{color:#6B564A}
+
   .fab{display:none}
   @media (max-width:900px){
     .fab{
@@ -367,7 +413,8 @@
     .tabs{width:160px;flex:none;margin:0;padding:3px;border-radius:12px}
     .tab{padding:8px 4px;min-height:36px;font-size:13px;border-radius:9px}
     main{padding:2px 12px 24px}
-    .filters{padding:9px 12px 2px}
+    .filters-bar{padding:9px 12px 2px;gap:6px}
+    .manage-btn{padding:6px 10px;font-size:12px;min-height:34px}
     .cal{gap:4px}
     .cell{min-height:74px;padding:4px;border-radius:10px}
     .cnum{font-size:11px;width:18px;height:18px}
@@ -381,6 +428,8 @@
     .chip{padding:6px 11px;font-size:12.5px}
     .navbtn{min-width:38px;padding:8px 9px}
     .badge{font-size:8px}
+    .manage-btn{padding:6px 9px;font-size:11.5px}
+    .staff-add .btn{padding:0 11px;font-size:13px}
   }
   @media (min-width:901px){
     .day{min-height:182px}
@@ -421,7 +470,12 @@
   </div>
 </header>
 
-<div class="filters" id="filters" role="group" aria-label="근무자 필터"></div>
+<div class="filters-bar">
+  <div class="filters" id="filters" role="group" aria-label="근무자 필터"></div>
+  <button class="manage-btn" type="button" id="manageBtn" aria-haspopup="dialog">
+    <span class="gear" aria-hidden="true">⚙</span>근무자 관리
+  </button>
+</div>
 
 <main>
   <!-- 주간 보기 -->
@@ -463,6 +517,8 @@
 <p class="foot">
   근무표는 이 브라우저에만 저장돼요.
   <button class="linkbtn" type="button" id="resetBtn">샘플로 되돌리기</button>
+  <span aria-hidden="true">·</span>
+  <button class="linkbtn" type="button" id="clearBtn">전체 비우기</button>
 </p>
 
 <button class="fab" type="button" id="fabAdd" aria-label="근무 추가">+</button>
@@ -542,6 +598,49 @@
 
       <div class="danger-zone" id="deleteZone" hidden></div>
     </form>
+  </div>
+</div>
+
+<div class="overlay" id="staffOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="staffTitle">
+    <div class="sheet-head">
+      <h2 id="staffTitle">근무자 관리</h2>
+      <button class="xbtn" type="button" id="staffClose" aria-label="닫기">✕</button>
+    </div>
+
+    <p class="sheet-lead" id="staffSummary">이름을 바꾸거나 색을 고르면 근무표에 바로 반영돼요.</p>
+
+    <div class="staff-list" id="staffList"></div>
+
+    <div class="staff-add">
+      <input type="text" id="newStaffName" maxlength="8" placeholder="새 근무자 이름" autocomplete="off" aria-label="새 근무자 이름">
+      <button class="btn ghost" type="button" id="addStaffBtn">＋ 추가</button>
+    </div>
+
+    <div class="danger-zone">
+      <p class="note">근무만 비우고 근무자 목록은 그대로 두려면 <b>빈 시간표로 시작</b>을 눌러 주세요.</p>
+      <button class="btn danger" type="button" id="clearFromStaff">빈 시간표로 시작</button>
+    </div>
+  </div>
+</div>
+
+<!-- 전체 비우기 -->
+<div class="overlay top" id="clearOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+    <div class="sheet-head">
+      <h2 id="clearTitle">전체 비우기</h2>
+      <button class="xbtn" type="button" id="clearClose" aria-label="닫기">✕</button>
+    </div>
+
+    <p class="sheet-lead">지금 등록된 근무 <b id="clearCount">0</b>건이 모두 사라져요. 되돌리려면 아래에서 <b>샘플로 되돌리기</b>를 쓰면 돼요.</p>
+
+    <div class="sheet-actions">
+      <button class="btn primary" type="button" id="clearShiftsOnly">근무만 비우기</button>
+      <p class="opt-note" id="clearKeepNote">근무자 목록은 그대로 남아요.</p>
+      <button class="btn danger" type="button" id="clearAll">근무자까지 모두 지우기</button>
+      <p class="opt-note">근무자 목록도 비우고 완전히 처음부터 시작해요.</p>
+      <button class="btn ghost" type="button" id="clearCancel">취소</button>
+    </div>
   </div>
 </div>
 
@@ -641,7 +740,7 @@
       var raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.staff) && Array.isArray(parsed.shifts) && parsed.staff.length) {
+        if (parsed && Array.isArray(parsed.staff) && Array.isArray(parsed.shifts)) {
           return parsed;
         }
       }
@@ -1090,7 +1189,8 @@
       $('#fRepeat').value = sh.repeat === 'weekly' ? 'weekly' : 'none';
       $('#fUntil').value = sh.until || '';
     } else {
-      sel.value = ui.filter !== 'all' ? ui.filter : db.staff[0].id;
+      if (db.staff.length) sel.value = ui.filter !== 'all' ? ui.filter : db.staff[0].id;
+      else sel.value = '__new';
       $('#fDate').value = occKey || defaultDate();
       $('#fStart').value = '17:00';
       $('#fEnd').value = '22:00';
@@ -1100,7 +1200,8 @@
       $('#fUntil').value = '';
     }
 
-    $('#newStaffWrap').hidden = true;
+    var needNewName = sel.value === '__new';
+    $('#newStaffWrap').hidden = !needNewName;
     $('#fNewName').value = '';
     syncRepeatUI();
     syncDuration();
@@ -1108,7 +1209,9 @@
     openSheet('#editorOverlay');
 
     setTimeout(function () {
-      if (sh) $('#fStart').focus(); else $('#fStaff').focus();
+      if (sh) $('#fStart').focus();
+      else if (needNewName) $('#fNewName').focus();
+      else $('#fStaff').focus();
     }, 60);
   }
 
@@ -1263,6 +1366,187 @@
     toast(editCtx.id ? '근무를 수정했어요' : '근무를 추가했어요');
   }
 
+  /* ===================== 근무자 관리 ===================== */
+  function shiftCountOf(staffId) {
+    return db.shifts.filter(function (s) { return s.staffId === staffId; }).length;
+  }
+
+  function freeColor() {
+    var used = db.staff.map(function (s) { return s.color; });
+    var free = COLORS.filter(function (c) { return used.indexOf(c) === -1; })[0];
+    return free || COLORS[db.staff.length % COLORS.length];
+  }
+
+  function openStaffSheet() {
+    renderStaffSheet();
+    openSheet('#staffOverlay');
+  }
+
+  function renderStaffSheet() {
+    var list = $('#staffList');
+    list.innerHTML = '';
+
+    if (!db.staff.length) {
+      var p = document.createElement('p');
+      p.className = 'detail-empty';
+      p.textContent = '아직 근무자가 없어요. 아래에서 새 근무자를 추가해 주세요.';
+      list.appendChild(p);
+    } else {
+      db.staff.forEach(function (st) { list.appendChild(staffRow(st)); });
+    }
+
+    var total = db.shifts.length;
+    $('#staffSummary').textContent = db.staff.length
+      ? '근무자 ' + db.staff.length + '명 · 등록된 근무 ' + total + '건. 이름을 바꾸면 근무표에도 그대로 반영돼요.'
+      : '근무자가 없어서 새 근무자를 먼저 추가해야 근무를 넣을 수 있어요.';
+  }
+
+  function staffRow(st) {
+    var row = document.createElement('div');
+    row.className = 'staff-row';
+
+    var dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.setProperty('--c', st.color);
+    dot.setAttribute('aria-hidden', 'true');
+    row.appendChild(dot);
+
+    var main = document.createElement('div');
+    main.className = 'staff-main';
+
+    var name = document.createElement('input');
+    name.type = 'text';
+    name.className = 'staff-name-input';
+    name.value = st.name;
+    name.maxLength = 8;
+    name.autocomplete = 'off';
+    name.setAttribute('aria-label', st.name + ' 이름 수정');
+    name.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); name.blur(); }
+    });
+    name.addEventListener('change', function () { renameStaff(st.id, name.value); });
+    main.appendChild(name);
+
+    var n = shiftCountOf(st.id);
+    var meta = document.createElement('span');
+    meta.className = 'staff-meta';
+    meta.textContent = n ? '등록된 근무 ' + n + '건' : '등록된 근무 없음';
+    main.appendChild(meta);
+
+    row.appendChild(main);
+
+    var color = document.createElement('input');
+    color.type = 'color';
+    color.className = 'staff-color';
+    color.value = /^#[0-9a-fA-F]{6}$/.test(st.color) ? st.color : COLORS[0];
+    color.setAttribute('aria-label', st.name + ' 색상 변경');
+    color.addEventListener('input', function () {
+      dot.style.setProperty('--c', color.value);
+    });
+    color.addEventListener('change', function () { setStaffColor(st.id, color.value); });
+    row.appendChild(color);
+
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'staff-del';
+    del.textContent = '삭제';
+    del.setAttribute('aria-label', st.name + ' 삭제');
+    del.addEventListener('click', function () { deleteStaff(st.id); });
+    row.appendChild(del);
+
+    return row;
+  }
+
+  function renameStaff(id, value) {
+    var st = db.staff.filter(function (x) { return x.id === id; })[0];
+    if (!st) return;
+    var v = String(value || '').trim();
+    if (!v) {
+      toast('이름을 비워 둘 수 없어요');
+      renderStaffSheet();
+      return;
+    }
+    if (v === st.name) return;
+    st.name = v;
+    persist(db);
+    render();
+    renderStaffSheet();
+    toast('이름을 바꿨어요');
+  }
+
+  function setStaffColor(id, color) {
+    var st = db.staff.filter(function (x) { return x.id === id; })[0];
+    if (!st || !color) return;
+    st.color = color;
+    persist(db);
+    render();
+  }
+
+  function addStaffFromSheet() {
+    var input = $('#newStaffName');
+    var v = input.value.trim();
+    if (!v) {
+      toast('새 근무자 이름을 넣어 주세요');
+      input.focus();
+      return;
+    }
+    db.staff.push({ id: 'st_' + Date.now().toString(36), name: v, color: freeColor() });
+    input.value = '';
+    persist(db);
+    render();
+    renderStaffSheet();
+    toast('‘' + v + '’ 근무자를 추가했어요');
+    input.focus();
+  }
+
+  function deleteStaff(id) {
+    var st = db.staff.filter(function (x) { return x.id === id; })[0];
+    if (!st) return;
+    var n = shiftCountOf(id);
+    var msg = n
+      ? '‘' + st.name + '’ 근무자와 등록된 근무 ' + n + '건을 함께 삭제할까요?'
+      : '‘' + st.name + '’ 근무자를 삭제할까요?';
+    if (!confirm(msg)) return;
+
+    db.staff = db.staff.filter(function (x) { return x.id !== id; });
+    db.shifts = db.shifts.filter(function (x) { return x.staffId !== id; });
+    if (ui.filter === id) ui.filter = 'all';
+    persist(db);
+    render();
+    renderStaffSheet();
+    toast('‘' + st.name + '’ 근무자를 삭제했어요');
+  }
+
+  /* ---------- 전체 비우기 ---------- */
+  function openClearSheet() {
+    $('#clearCount').textContent = String(db.shifts.length);
+    $('#clearKeepNote').textContent = db.staff.length
+      ? '근무자 ' + db.staff.length + '명 목록은 그대로 남아요.'
+      : '남길 근무자 목록이 없어요.';
+    openSheet('#clearOverlay');
+  }
+
+  function clearShifts(keepStaff) {
+    if (!db.shifts.length && (keepStaff || !db.staff.length)) {
+      closeSheet('#clearOverlay');
+      toast('비울 근무가 없어요');
+      return;
+    }
+    if (!keepStaff && !confirm('근무자 목록까지 모두 지워지고 근무표가 완전히 비어요. 계속할까요?')) return;
+
+    db.shifts = [];
+    ui.selected = null;
+    if (!keepStaff) {
+      db.staff = [];
+      ui.filter = 'all';
+    }
+    persist(db);
+    closeSheet('#clearOverlay');
+    closeSheet('#staffOverlay');
+    render();
+    toast(keepStaff ? '근무를 모두 비웠어요' : '근무자까지 모두 비웠어요');
+  }
+
   /* ===================== 시트 ===================== */
   function openSheet(sel) {
     var el = $(sel);
@@ -1273,7 +1557,9 @@
   function closeSheet(sel) {
     var el = $(sel);
     el.hidden = true;
-    document.body.style.overflow = '';
+    if ($('#editorOverlay').hidden && $('#staffOverlay').hidden && $('#clearOverlay').hidden) {
+      document.body.style.overflow = '';
+    }
     editCtx = { id: null, occ: null };
   }
 
@@ -1348,8 +1634,33 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !$('#editorOverlay').hidden) closeSheet('#editorOverlay');
+      if (e.key !== 'Escape') return;
+      if (!$('#clearOverlay').hidden) closeSheet('#clearOverlay');
+      else if (!$('#staffOverlay').hidden) closeSheet('#staffOverlay');
+      else if (!$('#editorOverlay').hidden) closeSheet('#editorOverlay');
     });
+
+    /* 근무자 관리 */
+    $('#manageBtn').addEventListener('click', openStaffSheet);
+    $('#staffClose').addEventListener('click', function () { closeSheet('#staffOverlay'); });
+    $('#staffOverlay').addEventListener('click', function (e) {
+      if (e.target === $('#staffOverlay')) closeSheet('#staffOverlay');
+    });
+    $('#addStaffBtn').addEventListener('click', addStaffFromSheet);
+    $('#newStaffName').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addStaffFromSheet(); }
+    });
+    $('#clearFromStaff').addEventListener('click', openClearSheet);
+
+    /* 전체 비우기 */
+    $('#clearBtn').addEventListener('click', openClearSheet);
+    $('#clearClose').addEventListener('click', function () { closeSheet('#clearOverlay'); });
+    $('#clearCancel').addEventListener('click', function () { closeSheet('#clearOverlay'); });
+    $('#clearOverlay').addEventListener('click', function (e) {
+      if (e.target === $('#clearOverlay')) closeSheet('#clearOverlay');
+    });
+    $('#clearShiftsOnly').addEventListener('click', function () { clearShifts(true); });
+    $('#clearAll').addEventListener('click', function () { clearShifts(false); });
 
     $('#resetBtn').addEventListener('click', function () {
       if (!confirm('지금 근무표를 지우고 샘플 근무표로 되돌릴까요?')) return;
