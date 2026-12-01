@@ -267,6 +267,7 @@
   .link-btn:hover{background:#EDF3FA;color:#41586F}
   .link-btn.data-btn{color:#3D6396;background:#EEF4FD;border:1px solid #D6E4F8}
   .link-btn.data-btn:hover{background:#E2EDFC;color:#1F4E8C}
+  .foot-break{display:none}
   .sep{color:#C7D4E1;font-size:11px}
 
   /* ---------- 연차 ---------- */
@@ -476,8 +477,7 @@
     .month-dow span{font-size:11.5px;padding:9px 0}
   }
   @media (max-width:819px){
-    .week-grid{grid-template-columns:1fr;gap:9px}
-    .day{padding:0;min-height:0;overflow:hidden}
+    .week-grid{grid-template-columns:1fr;gap:9px}    .day{padding:0;min-height:0;overflow:hidden}
     .day-head{margin:0;padding:9px 12px;border-bottom:1px solid var(--line-soft);background:#F8FBFF}
     .day.is-today .day-head{background:#F1F7FF}
     .day-list{padding:9px 10px 10px;gap:8px}
@@ -487,6 +487,10 @@
     .task .prod{font-size:14px;margin-top:4px}
     .task .memo{font-size:11.5px}
     .day{box-shadow:0 1px 2px rgba(21,52,88,.04)}
+    /* 하단 유틸 줄: 내보내기/불러오기를 첫 줄로, 나머지를 둘째 줄로 나눠 FAB에 가리지 않게 */
+    .foot-actions{padding-bottom:78px}
+    .foot-break{display:block;flex-basis:100%;height:0;margin:0}
+    .foot-break + .sep{display:none}
   }
   @media (max-width:400px){
     .brand p{display:none}
@@ -574,6 +578,7 @@
     <button type="button" class="link-btn data-btn" id="btnExport">📤 내보내기</button>
     <span class="sep" aria-hidden="true">·</span>
     <button type="button" class="link-btn data-btn" id="btnImport">📥 불러오기</button>
+    <span class="foot-break" aria-hidden="true"></span>
     <span class="sep" aria-hidden="true">·</span>
     <button type="button" class="link-btn" id="btnSample">샘플로 되돌리기</button>
     <span class="sep" aria-hidden="true">·</span>
