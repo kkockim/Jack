@@ -265,7 +265,71 @@
     padding:8px 10px;border-radius:9px;cursor:pointer;min-height:36px;
   }
   .link-btn:hover{background:#EDF3FA;color:#41586F}
+  .link-btn.data-btn{color:#3D6396;background:#EEF4FD;border:1px solid #D6E4F8}
+  .link-btn.data-btn:hover{background:#E2EDFC;color:#1F4E8C}
   .sep{color:#C7D4E1;font-size:11px}
+
+  /* ---------- 연차 ---------- */
+  .day-tools{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex:none;align-self:center;min-width:0}
+  .day-tools .today-badge{margin-left:0}
+  .leave-btn{
+    display:inline-flex;align-items:center;gap:3px;min-width:0;max-width:100%;
+    border:1px solid #D8E8DB;background:#F5FBF6;color:#3A6B49;
+    border-radius:999px;padding:2px 7px;font-family:inherit;
+    font-size:10px;font-weight:800;line-height:1.5;letter-spacing:-.01em;
+    cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .leave-btn:hover{background:#EAF6EC;border-color:#C4E1CB}
+  .leave-btn.has{background:#E8F6EB;border-color:#B9DCBF;color:#245C33}
+  .leave-btn .cnt{opacity:.72;font-weight:800;flex:none}
+  .leave-btn .nm{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .mleave{
+    display:inline-flex;align-items:center;gap:2px;align-self:flex-start;max-width:100%;
+    background:#EDF8EF;border:1px solid #CBE5D0;color:#2C6B3C;
+    border-radius:6px;padding:1px 4px;font-size:9px;font-weight:800;line-height:1.4;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    margin-left:3px;vertical-align:middle;
+  }
+  .mleave b{font-weight:800;opacity:.75}
+  .leave-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 10px}
+  .leave-tag{
+    display:inline-flex;align-items:center;gap:3px;background:#EDF8EF;border:1px solid #CBE5D0;
+    color:#2C6B3C;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800;
+  }
+  .leave-edit{
+    display:inline-flex;align-items:center;gap:4px;border:1px solid #D8E8DB;background:#F7FCF8;
+    color:#3A6B49;border-radius:999px;padding:0 10px;min-height:30px;font-family:inherit;
+    font-size:11.5px;font-weight:800;cursor:pointer;
+  }
+  .leave-edit:hover{background:#EAF6EC;border-color:#C4E1CB}
+  .mem-list{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+  .mem-item{
+    display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;
+    padding:9px 10px;background:#FBFDFF;
+  }
+  .mem-item.on{background:#F1FAF3;border-color:#C5E3CC}
+  .mem-item label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13.5px;font-weight:700;color:#22384D;min-width:0}
+  .mem-item label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mem-item input[type="checkbox"]{width:19px;height:19px;margin:0;flex:none;accent-color:#2E9E52;cursor:pointer}
+  .mem-del{
+    border:0;background:transparent;color:#AFC0CF;font-size:15px;line-height:1;font-family:inherit;
+    padding:4px 6px;border-radius:7px;cursor:pointer;flex:none;
+  }
+  .mem-del:hover{background:#FDECEC;color:#C6403F}
+  .mem-empty{margin:0 0 12px;font-size:12.5px;font-weight:600;color:#7C8FA3;line-height:1.5}
+  .mem-add{display:flex;gap:6px;align-items:stretch}
+  .mem-add input{
+    flex:1;min-width:0;font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);
+    padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#FBFDFF;min-height:46px;
+  }
+  .mem-add input::placeholder{color:#A9B9C9;font-weight:500}
+  .mem-add input:focus{outline:none;border-color:#9FC2F0;background:#fff;box-shadow:0 0 0 3px rgba(47,111,228,.10)}
+  .mem-add button{
+    flex:none;border:1px solid #2764DC;border-radius:12px;padding:0 14px;min-height:46px;
+    background:linear-gradient(180deg,#3B7CF0,#2764DC);color:#fff;font-family:inherit;
+    font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;
+  }
+  .mem-add button:active{transform:scale(.99)}
 
   .fab{
     position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;
@@ -403,6 +467,7 @@
     .add-btn{display:inline-flex}
     .month-grid{grid-auto-rows:minmax(96px,auto)}
     .mcell{min-height:96px;padding:7px 7px}
+    .leave-btn{font-size:10px;padding:2px 6px}
     .mdate{font-size:12.5px}
     .mb .long{display:inline}
     .mb .short{display:none}
@@ -506,10 +571,15 @@
   </section>
 
   <div class="foot-actions">
+    <button type="button" class="link-btn data-btn" id="btnExport">📤 내보내기</button>
+    <span class="sep" aria-hidden="true">·</span>
+    <button type="button" class="link-btn data-btn" id="btnImport">📥 불러오기</button>
+    <span class="sep" aria-hidden="true">·</span>
     <button type="button" class="link-btn" id="btnSample">샘플로 되돌리기</button>
     <span class="sep" aria-hidden="true">·</span>
     <button type="button" class="link-btn" id="btnClear">전체 비우기</button>
   </div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
 </main>
 
 <button type="button" class="fab" id="addFab" aria-label="일정 추가">＋ 일정 추가</button>
@@ -584,6 +654,33 @@
   </div>
 </div>
 
+<div class="overlay" id="leaveOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 id="leaveTitle">🌴 연차자</h2>
+        <p id="leaveSub">—</p>
+      </div>
+      <button type="button" class="icon-btn" id="leaveClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="field-note" style="margin:8px 0 11px">연차인 사람을 체크하세요. 체크하면 바로 저장됩니다.</p>
+      <div class="mem-list" id="memList"></div>
+      <p class="mem-empty" id="memEmpty" hidden>아직 등록된 팀원이 없어요. 아래에서 이름을 추가해 보세요.</p>
+      <div class="mem-add">
+        <input type="text" id="memInput" placeholder="이름 입력 (예: 김OO)" maxlength="20" autocomplete="off">
+        <button type="button" id="memAdd">＋ 팀원 추가</button>
+      </div>
+      <p class="form-error" id="memError" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn primary" id="leaveDone">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -651,9 +748,106 @@
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW[dowIdx(d)] + ')';
   }
 
+  /* ---------- 연차 ---------- */
+  function leaveNames(date){
+    var v = state.leaves && state.leaves[date];
+    return Array.isArray(v) ? v : [];
+  }
+
+  function setLeaves(date, names){
+    if(!state.leaves) state.leaves = {};
+    if(names && names.length) state.leaves[date] = names.slice();
+    else delete state.leaves[date];
+  }
+
+  function toggleLeave(date, name){
+    var names = leaveNames(date);
+    var i = names.indexOf(name);
+    if(i === -1) names.push(name); else names.splice(i, 1);
+    setLeaves(date, names);
+    saveStore();
+    render();
+    if(leaveOpen) renderLeaveSheet();
+  }
+
+  function addMember(name){
+    name = cleanName(name);
+    if(!name) return { ok:false, msg:'이름을 입력해 주세요' };
+    if(name.length > 20) return { ok:false, msg:'이름은 20자까지 넣을 수 있어요' };
+    if(state.members.indexOf(name) !== -1) return { ok:false, msg:'이미 명단에 있는 이름이에요' };
+    state.members.push(name);
+    saveStore();
+    return { ok:true, name:name };
+  }
+
+  function removeMember(name){
+    state.members = state.members.filter(function(n){ return n !== name; });
+    if(state.leaves){
+      Object.keys(state.leaves).forEach(function(d){
+        var left = (state.leaves[d] || []).filter(function(n){ return n !== name; });
+        setLeaves(d, left);
+      });
+    }
+    saveStore();
+  }
+
+  function leaveLabel(date){
+    var names = leaveNames(date);
+    if(!names.length) return '';
+    return names[0] + (names.length > 1 ? ' 외 ' + (names.length - 1) : '');
+  }
+
+  function leaveBtnHTML(date){
+    var names = leaveNames(date);
+    var title = names.length ? '연차 · ' + names.join(', ') : '연차자 체크';
+    return '<button type="button" class="leave-btn' + (names.length ? ' has' : '') + '"' +
+      ' data-leave="' + esc(date) + '" title="' + esc(title) + '"' +
+      ' aria-label="' + esc(date) + ' 연차자 체크' + (names.length ? ' (' + esc(title) + ')' : '') + '">' +
+      '<span aria-hidden="true">🌴</span>' +
+      (names.length
+        ? '<span class="nm">' + esc(leaveLabel(date)) + '</span>'
+        : '<span class="nm">연차</span>') +
+    '</button>';
+  }
+
   /* ---------- 저장 ---------- */
-  var state = { version:1, items:[] };
+  var state = { version:1, items:[], members:[], leaves:{} };
   var todayStr = ymd(new Date());
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+  function cleanName(v){
+    return typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function normalizeMembers(raw){
+    if(!Array.isArray(raw)) return [];
+    var out = [];
+    raw.forEach(function(v){
+      var name = cleanName(v);
+      if(name && out.indexOf(name) === -1) out.push(name);
+    });
+    return out;
+  }
+
+  // leaves: { 'YYYY-MM-DD': ['이름', ...] } — 명단에 없는 이름은 명단에 함께 넣어 보존한다.
+  function normalizeLeaves(raw, members){
+    var out = {};
+    if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    Object.keys(raw).forEach(function(k){
+      if(!DATE_RE.test(k)) return;
+      var v = raw[k];
+      var list = Array.isArray(v) ? v : (typeof v === 'string' ? [v] : []);
+      var names = [];
+      list.forEach(function(x){
+        var name = cleanName(x);
+        if(!name) return;
+        if(members.indexOf(name) === -1) members.push(name);
+        if(names.indexOf(name) === -1) names.push(name);
+      });
+      if(names.length) out[k] = names;
+    });
+    return out;
+  }
 
   function normalizeItem(raw){
     if(!raw || typeof raw !== 'object') return null;
@@ -683,7 +877,10 @@
         var n = normalizeItem(it);
         if(n && n.process) items.push(n);
       });
-      return { version:1, items: items };
+      // 연차는 일정이 비어 있어도 살아남아야 하므로 items 검사와 별개로 읽는다.
+      var members = normalizeMembers(data.members);
+      var leaves = normalizeLeaves(data.leaves, members);
+      return { version:1, items: items, members: members, leaves: leaves };
     }catch(e){
       return null;
     }
@@ -806,7 +1003,10 @@
         '<header class="day-head">' +
           '<span class="dow">' + DOW[i] + '</span>' +
           '<span class="dnum">' + d.getDate() + '</span>' +
-          (ds === todayStr ? '<span class="today-badge">오늘</span>' : '') +
+          '<span class="day-tools">' +
+            (ds === todayStr ? '<span class="today-badge">오늘</span>' : '') +
+            leaveBtnHTML(ds) +
+          '</span>' +
         '</header>' +
         '<div class="day-list">' + blocks + '</div>' +
       '</article>';
@@ -883,12 +1083,19 @@
         });
         if(list.length > 3) badges += '<span class="more">+' + (list.length - 3) + '</span>';
       }
+      var lvNames = out ? [] : leaveNames(ds);
+      var lvHTML = lvNames.length
+        ? '<span class="mleave" title="' + esc('연차 · ' + lvNames.join(', ')) + '">' +
+            '<span aria-hidden="true">🌴</span>' + (lvNames.length > 1 ? '<b>' + lvNames.length + '</b>' : '') +
+          '</span>'
+        : '';
       html += '<button type="button" class="' + cls + '" data-date="' + ds + '"' +
         (out ? ' tabindex="-1" aria-hidden="true"' : '') +
         ' aria-label="' + (m + 1) + '월 ' + cur.getDate() + '일, 작업 ' + list.length + '건' +
+        (lvNames.length ? ' · 연차 ' + lvNames.length + '명' : '') +
         (list.length ? ' · ' + esc(list.map(function(o){ return o.item.product; }).join(', ')) : '') + '"' +
         ' aria-pressed="' + (ds === selectedDate ? 'true' : 'false') + '">' +
-        '<span class="mdate">' + cur.getDate() + '</span>' +
+        '<span class="mdate">' + cur.getDate() + lvHTML + '</span>' +
         '<span class="mbadges">' + badges + '</span>' +
       '</button>';
       cur = addDays(cur, 1);
@@ -919,6 +1126,14 @@
       '<button type="button" class="icon-btn" id="detailClose" aria-label="상세 닫기">✕</button>' +
     '</div>';
 
+    var lv = leaveNames(selectedDate);
+    var leaveRow = '<div class="leave-row">' +
+      lv.map(function(n){ return '<span class="leave-tag">🌴 ' + esc(n) + '</span>'; }).join('') +
+      '<button type="button" class="leave-edit" id="detailLeave" data-leave="' + esc(selectedDate) + '">' +
+        '🌴 연차자 편집' + (lv.length ? ' (' + lv.length + ')' : '') +
+      '</button>' +
+    '</div>';
+
     var body;
     if(list.length){
       body = '<div class="detail-list">' + list.map(function(o){ return taskHTML(o); }).join('') + '</div>';
@@ -926,8 +1141,9 @@
       body = '<div class="detail-empty"><span>' + (all.length ? '이 날짜에는 필터에 해당하는 작업이 없어요.' : '이 날짜에 등록된 작업이 없어요.') + '</span>' +
         '<button type="button" class="mini-btn" id="detailAdd">＋ 이 날짜로 일정 추가</button></div>';
     }
-    panel.innerHTML = head + body;
+    panel.innerHTML = head + leaveRow + body;
     panel.hidden = false;
+
 
     var close = $('detailClose');
     if(close) close.addEventListener('click', function(){
@@ -1200,6 +1416,92 @@
     });
   }
 
+  /* ---------- JSON 내보내기 / 불러오기 ---------- */
+  function exportStore(){
+    var payload = {
+      app: 'antibiotics',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      items: state.items,
+      members: state.members,
+      leaves: state.leaves
+    };
+    var text = JSON.stringify(payload, null, 2);
+    var blob = new Blob([text], { type:'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'antibiotics-schedule.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    toast(state.items.length ? state.items.length + '건을 내보냈어요' : '내보낼 일정이 없어요 (빈 파일)' );
+  }
+
+  function parseImport(text){
+    var data = JSON.parse(text);
+    var list = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : (data && Array.isArray(data.tasks) ? data.tasks : null));
+    if(!list) throw new Error('items 배열을 찾을 수 없습니다');
+    var items = [];
+    var skipped = 0;
+    list.forEach(function(raw){
+      var n = normalizeItem(raw);
+      if(n && n.process) items.push(n); else skipped++;
+    });
+    var src = (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
+    // 연차 정보가 없는 예전 파일도 그대로 불러온다.
+    var members = normalizeMembers(src.members);
+    var leaves = normalizeLeaves(src.leaves, members);
+    return { items: items, members: members, leaves: leaves, skipped: skipped,
+             hasLeaveData: Array.isArray(src.members) || (src.leaves && typeof src.leaves === 'object') };
+  }
+
+  function readImportFile(file){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var res;
+      try{
+        res = parseImport(String(reader.result));
+      }catch(err){
+        toast('불러오지 못했어요 · JSON 형식이 아니에요');
+        return;
+      }
+      if(!res.items.length){
+        toast('불러올 일정이 없어요 · 형식을 확인해 주세요');
+        return;
+      }
+      var leaveNote = res.hasLeaveData
+        ? '\n연차자 ' + res.members.length + '명 · 연차 표시 ' + Object.keys(res.leaves).length + '일도 함께 바꿔요.'
+        : '\n파일에 연차 정보가 없어 지금 연차 표시는 그대로 둡니다.';
+      askConfirm({
+        title:'일정 불러오기',
+        body:'파일의 일정 ' + res.items.length + '건' +
+             (res.skipped ? ' (형식이 맞지 않는 ' + res.skipped + '건 제외)' : '') +
+             '으로 지금 등록된 일정 ' + state.items.length + '건을 교체할까요?' + leaveNote,
+        ok:'불러오기'
+      }).then(function(yes){
+        if(!yes) return;
+        state.items = res.items;
+        if(res.hasLeaveData){
+          state.members = res.members;
+          state.leaves = res.leaves;
+        }
+        saveStore();
+        var first = res.items.map(function(it){ return it.date; }).sort()[0];
+        if(first){
+          var d = parseYmd(first);
+          cursor = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        }
+        selectedDate = null;
+        render();
+        toast('일정 ' + res.items.length + '건을 불러왔어요');
+      });
+    };
+    reader.onerror = function(){ toast('파일을 읽지 못했어요'); };
+    reader.readAsText(file, 'utf-8');
+  }
+
   /* ---------- 확인 대화상자 ---------- */
   function askConfirm(opt){
     return new Promise(function(resolve){
@@ -1237,6 +1539,70 @@
     el.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 1900);
+  }
+
+  /* ---------- 연차 시트 ---------- */
+  var leaveDate = null;
+  var leaveOpen = false;
+
+  function openLeaveSheet(date){
+    if(!date) return;
+    leaveDate = date;
+    leaveOpen = true;
+    $('memError').hidden = true;
+    $('memInput').value = '';
+    renderLeaveSheet();
+    $('leaveOverlay').hidden = false;
+  }
+
+  function closeLeaveSheet(){
+    leaveOpen = false;
+    leaveDate = null;
+    $('leaveOverlay').hidden = true;
+  }
+
+  function renderLeaveSheet(){
+    if(!leaveDate) return;
+    var d = parseYmd(leaveDate);
+    $('leaveTitle').textContent = '🌴 연차자';
+    $('leaveSub').textContent = fmtDayLong(d) + ' · ' + (leaveNames(leaveDate).length || 0) + '명 체크됨';
+    var names = leaveNames(leaveDate);
+    var html = state.members.map(function(name, i){
+      var on = names.indexOf(name) !== -1;
+      var id = 'mem_' + i;
+      return '<div class="mem-item' + (on ? ' on' : '') + '">' +
+        '<label for="' + id + '">' +
+          '<input type="checkbox" id="' + id + '" data-name="' + esc(name) + '"' + (on ? ' checked' : '') + '>' +
+          '<span>' + esc(name) + '</span>' +
+        '</label>' +
+        '<button type="button" class="mem-del" data-del="' + esc(name) + '" aria-label="' + esc(name) + ' 명단에서 삭제">✕</button>' +
+      '</div>';
+    }).join('');
+    $('memList').innerHTML = html;
+    $('memEmpty').hidden = state.members.length > 0;
+  }
+
+  function submitMember(){
+    var input = $('memInput');
+    var res = addMember(input.value);
+    var err = $('memError');
+    if(!res.ok){
+      err.textContent = res.msg;
+      err.hidden = false;
+      input.focus();
+      return;
+    }
+    err.hidden = true;
+    input.value = '';
+    // 방금 추가한 사람은 이 날짜 연차로 바로 체크해 준다.
+    var names = leaveNames(leaveDate);
+    if(names.indexOf(res.name) === -1) names.push(res.name);
+    setLeaves(leaveDate, names);
+    saveStore();
+    renderLeaveSheet();
+    render();
+    toast(res.name + ' 추가 · 연차로 체크했어요');
+    input.focus();
   }
 
   /* ---------- 이벤트 ---------- */
@@ -1281,6 +1647,48 @@
       var t = e.target.closest('.task');
       if(!t) return;
       openEdit(t.getAttribute('data-id'), t.getAttribute('data-date'));
+    });
+
+    // 주간 카드 헤더 · 월간 상세의 🌴 버튼
+    document.addEventListener('click', function(e){
+      var b = e.target.closest('[data-leave]');
+      if(!b) return;
+      e.preventDefault();
+      openLeaveSheet(b.getAttribute('data-leave'));
+    });
+
+    $('memList').addEventListener('change', function(e){
+      var box = e.target.closest('input[type="checkbox"][data-name]');
+      if(!box || !leaveDate) return;
+      toggleLeave(leaveDate, box.getAttribute('data-name'));
+    });
+
+    $('memList').addEventListener('click', function(e){
+      var del = e.target.closest('.mem-del');
+      if(!del) return;
+      var name = del.getAttribute('data-del');
+      askConfirm({
+        title: name + ' 삭제',
+        body: '명단에서 ‘' + name + '’을(를) 지울까요?\n이 사람의 연차 표시도 함께 지워져요.',
+        ok:'삭제',
+        danger:true
+      }).then(function(yes){
+        if(!yes) return;
+        removeMember(name);
+        renderLeaveSheet();
+        render();
+        toast(name + ' 삭제했어요');
+      });
+    });
+
+    $('memAdd').addEventListener('click', submitMember);
+    $('memInput').addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); submitMember(); }
+    });
+    $('leaveDone').addEventListener('click', closeLeaveSheet);
+    $('leaveClose').addEventListener('click', closeLeaveSheet);
+    $('leaveOverlay').addEventListener('click', function(e){
+      if(e.target === $('leaveOverlay')) closeLeaveSheet();
     });
 
     $('addTop').addEventListener('click', function(){ openAdd(suggestDate()); });
@@ -1339,7 +1747,17 @@
     document.addEventListener('keydown', function(e){
       if(e.key !== 'Escape') return;
       if(!$('confirm').hidden) return; // 확인창이 자체 처리
+      if(!$('leaveOverlay').hidden){ closeLeaveSheet(); return; }
       if(!$('overlay').hidden) closeSheet();
+    });
+
+    /* ---------- JSON 내보내기 / 불러오기 ---------- */
+    $('btnExport').addEventListener('click', exportStore);
+    $('btnImport').addEventListener('click', function(){ $('importFile').click(); });
+    $('importFile').addEventListener('change', function(e){
+      var file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if(file) readImportFile(file);
     });
 
     $('btnSample').addEventListener('click', function(){
@@ -1361,16 +1779,17 @@
     $('btnClear').addEventListener('click', function(){
       askConfirm({
         title:'전체 비우기',
-        body:'등록된 일정을 모두 지울까요?\n되돌릴 수 없어요.',
+        body:'등록된 일정과 연차 표시를 모두 지울까요?\n팀원 명단은 남고, 되돌릴 수 없어요.',
         ok:'전체 비우기',
         danger:true
       }).then(function(yes){
         if(!yes) return;
         state.items = [];
+        state.leaves = {};
         saveStore();
         selectedDate = null;
         render();
-        toast('일정을 모두 비웠어요');
+        toast('일정과 연차를 모두 비웠어요');
       });
     });
   }
@@ -1397,7 +1816,7 @@
   if(loaded){
     state = loaded;
   }else{
-    state = { version:1, items: sampleItems() };
+    state = { version:1, items: sampleItems(), members: [], leaves: {} };
     saveStore();
   }
 
