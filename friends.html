@@ -1349,6 +1349,7 @@
   function delMove(id) {
     var f = current();
     if (!f || !f.moves[id]) return;
+    if (!window.confirm('이 기술을 지울까요?')) return;
     delete f.moves[id];
     renderCard();
     scheduleSync();
@@ -1403,6 +1404,7 @@
   function delComment(id) {
     var f = current();
     if (!f || !f.comments[id]) return;
+    if (!window.confirm('이 한줄평을 지울까요?')) return;
     delete f.comments[id];
     renderCard();
     scheduleSync();
