@@ -93,6 +93,12 @@
   .statusline.busy .sdot{background:#E6B100;box-shadow:0 0 0 3px rgba(230,177,0,.16)}
   .statusline.error .sdot{background:#D9463B;box-shadow:0 0 0 3px rgba(217,70,59,.16)}
   .statusline.local .sdot{background:#A79790;box-shadow:0 0 0 3px rgba(167,151,144,.16)}
+  .statusline .spacer{flex:1}
+  .linkbtn{
+    border:0;background:transparent;padding:2px 0 2px 6px;min-height:24px;
+    font-size:10.5px;font-weight:800;color:#A06547;cursor:pointer;letter-spacing:-.01em;
+  }
+  .linkbtn:active{color:var(--brand-ink)}
 
   .chips{
     display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
@@ -370,12 +376,13 @@
     </div>
     <div class="bar-actions">
       <button class="btn primary small" data-act="add-friend">＋ 친구 등록</button>
-      <button class="btn ghost icon" data-act="stats" aria-label="능력치 이름 수정" title="능력치 이름 수정">⚙</button>
     </div>
   </div>
   <div class="statusline" id="statusline">
     <span class="sdot" aria-hidden="true"></span>
     <span id="statusText">실시간 공유 중</span>
+    <span class="spacer"></span>
+    <button class="linkbtn" data-act="stats">⚙ 능력치 이름 수정</button>
   </div>
   <nav class="chips" id="chips" aria-label="친구 목록"></nav>
 </header>
