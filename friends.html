@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="상지05">
-<meta name="description" content="22년 지기 친구들의 숨은 능력치를 포켓몬 카드로. 링크만 열면 누구나 평가하고 한줄평을 남길 수 있어요.">
+<meta name="description" content="20년 지기 친구들의 숨은 능력치를 포켓몬 카드로. 링크만 열면 누구나 평가하고 한줄평을 남길 수 있어요.">
 <title>상지05</title>
 <style>
   /* ACC어린이가을담은체 — 국립아시아문화전당, 공공누리 제1유형(출처표시) */
@@ -533,7 +533,7 @@
       id: id || f.id,
       name: String(f.name || '이름 없음').slice(0, 20),
       attr: attr,
-      stage: String(f.stage || '22년산 전설').slice(0, 20),
+      stage: String(f.stage || '20년산 전설').slice(0, 20),
       hp: (f.hp === null || f.hp === undefined || f.hp === '') ? null : clamp(Math.round(num(f.hp, 0)), 1, 999),
       photo: typeof f.photo === 'string' ? f.photo : '',
       weak: String(f.weak || '').slice(0, 40),
@@ -734,14 +734,14 @@
       meta: { statLabels: DEFAULT_STATS.slice() },
       friends: {
         f_sample1: {
-          name: '샘플 1호', attr: 'fire', stage: '22년산 전설', order: now + 1,
+          name: '샘플 1호', attr: 'fire', stage: '20년산 전설', order: now + 1,
           weak: '아침 9시 약속', resist: '읽씹 죄책감',
           moves: merge(
             m(1, '무한 잠수', '40', '카톡을 읽고도 사흘 뒤에 답한다. 상대는 그 사이 접는다.'),
             m(2, '갑작스런 팩트', '90', '웃으면서 결정적인 소식까지 정확히 짚어 준다.')
           ),
           comments: merge(
-            c(1, '22년째 지각은 딱 한 번도 안 했는데 9시 약속은 아직도 못 지킨다', '23년 지기'),
+            c(1, '20년째 지각은 딱 한 번도 안 했는데 9시 약속은 아직도 못 지킨다', '23년 지기'),
             c(2, '이 카드만 보면 다들 고개 끄덕일 듯 ㅋㅋ')
           ),
           votes: merge(
@@ -750,7 +750,7 @@
           )
         },
         f_sample2: {
-          name: '샘플 2호', attr: 'water', stage: '22년산 환상', order: now + 2,
+          name: '샘플 2호', attr: 'water', stage: '20년산 환상', order: now + 2,
           weak: '단체 채팅방', resist: '빈 자리 눈치',
           moves: merge(
             m(3, '야간 잠수함', '55', '단체방 알림을 끄고 다음 날 아침에야 부상한다.'),
@@ -766,18 +766,18 @@
           )
         },
         f_sample3: {
-          name: '샘플 3호', attr: 'electric', stage: '22년산 준전설', order: now + 3,
+          name: '샘플 3호', attr: 'electric', stage: '20년산 준전설', order: now + 3,
           weak: '조용한 카페', resist: '웃음 참기',
           moves: merge(
             m(5, '갑자기 개그', '70', '아무 맥락 없이 터뜨리는데 왜 웃긴지 모르겠는데 웃기다.'),
             m(6, '즉흥 여행', '65', '금요일 저녁에 갑자기 표를 끊는다. 다음에 또 그런다.')
           ),
           comments: merge(
-            c(4, '이 친구랑 있으면 조용한 날이 없다', '22년 지기'),
+            c(4, '이 친구랑 있으면 조용한 날이 없다', '20년 지기'),
             c(5, '카드 이미지 저장해서 단톡방에 올렸는데 다들 빵 터짐')
           ),
           votes: merge(
-            v(6, [55, 48, 62, 66, 92, 95], '22년 지기'),
+            v(6, [55, 48, 62, 66, 92, 95], '20년 지기'),
             v(7, [60, 45, 58, 70, 88, 90], '익명')
           )
         }
@@ -909,7 +909,7 @@
     return '<article class="card" id="card" style="--a:' + a.main + ';--a-deep:' + a.deep + ';--a-soft:' + a.soft + '">' +
       '<div class="holo" aria-hidden="true"></div>' +
       '<div class="ctop">' +
-        '<span class="stage-pill">' + esc(f.stage || '22년산 전설') + '</span>' +
+        '<span class="stage-pill">' + esc(f.stage || '20년산 전설') + '</span>' +
         '<span class="attr-chip">' + a.icon + ' ' + a.label + '</span>' +
       '</div>' +
       '<div class="cname-row">' +
@@ -1010,7 +1010,7 @@
     editor = src ? JSON.parse(JSON.stringify({
       id: src.id, name: src.name, attr: src.attr, stage: src.stage, hp: src.hp,
       photo: src.photo, weak: src.weak, resist: src.resist
-    })) : { id: null, name: '', attr: 'fire', stage: '22년산 전설', hp: null, photo: '', weak: '', resist: '' };
+    })) : { id: null, name: '', attr: 'fire', stage: '20년산 전설', hp: null, photo: '', weak: '', resist: '' };
     drawEditor();
   }
 
@@ -1028,9 +1028,9 @@
         '<input type="text" id="edName" maxlength="20" value="' + esc(e.name) + '" placeholder="예: 김지기" autocomplete="off"></div>' +
       '<div class="field"><label>속성</label><div class="attr-row">' + attrBtns + '</div></div>' +
       '<div class="field"><label for="edStage">진화 단계 배지</label>' +
-        '<input type="text" id="edStage" maxlength="20" value="' + esc(e.stage) + '" list="stageList" placeholder="예: 22년산 전설">' +
-        '<datalist id="stageList"><option value="22년산 전설"></option><option value="22년산 환상"></option>' +
-        '<option value="22년산 준전설"></option><option value="22년산 일반"></option><option value="22년산 전설의 고대종"></option></datalist></div>' +
+        '<input type="text" id="edStage" maxlength="20" value="' + esc(e.stage) + '" list="stageList" placeholder="예: 20년산 전설">' +
+        '<datalist id="stageList"><option value="20년산 전설"></option><option value="20년산 환상"></option>' +
+        '<option value="20년산 준전설"></option><option value="20년산 일반"></option><option value="20년산 전설의 고대종"></option></datalist></div>' +
       '<div class="field"><label for="edHp">HP <span style="font-weight:600;color:#A28D80">(비우면 능력치 평균으로 자동)</span></label>' +
         '<input type="number" id="edHp" min="1" max="999" inputmode="numeric" value="' + (e.hp != null ? e.hp : '') + '" placeholder="자동 계산"></div>' +
       '<div class="field"><label>사진</label><div class="photo-pick">' +
@@ -1062,7 +1062,7 @@
     if (!editor) return;
     var n = $('#edName'), s = $('#edStage'), h = $('#edHp'), w = $('#edWeak'), r = $('#edResist');
     if (n) editor.name = n.value.trim().slice(0, 20);
-    if (s) editor.stage = s.value.trim().slice(0, 20) || '22년산 전설';
+    if (s) editor.stage = s.value.trim().slice(0, 20) || '20년산 전설';
     if (h) editor.hp = h.value === '' ? null : clamp(Math.round(num(h.value, 0)), 1, 999);
     if (w) editor.weak = w.value.trim().slice(0, 40);
     if (r) editor.resist = r.value.trim().slice(0, 40);
@@ -1361,7 +1361,7 @@
     var f = current();
     if (!f) return;
     var body = '<div class="field"><label for="cmText">한줄평</label>' +
-      '<textarea id="cmText" maxlength="60" placeholder="예: 22년째 지각은 안 했는데 9시 약속은 못 지킨다"></textarea>' +
+      '<textarea id="cmText" maxlength="60" placeholder="예: 20년째 지각은 안 했는데 9시 약속은 못 지킨다"></textarea>' +
       '<p class="hint" id="cmCount">0 / 60</p></div>' +
       '<div class="field"><label for="cmBy">내 이름 <span style="font-weight:600;color:#A28D80">(비우면 익명)</span></label>' +
       '<input type="text" id="cmBy" maxlength="12" value="' + esc(voteName()) + '" placeholder="예: 23년 지기"></div>' +
@@ -1607,7 +1607,7 @@
     var x = PAD, y = 18;
 
     /* 진화 배지 + 속성 칩 */
-    var stage = f.stage || '22년산 전설';
+    var stage = f.stage || '20년산 전설';
     g.font = '800 10.5px ' + FONT_SANS;
     var sw = Math.min(g.measureText(stage).width + 18, IW - 90);
     pill(g, x, y, sw, 19, a.deep);
