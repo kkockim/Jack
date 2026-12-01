@@ -10,6 +10,15 @@
 <meta name="description" content="공정별 생산 일정을 주간·월간으로 보는 실무용 스케줄표">
 <title>항생제</title>
 <style>
+  /* ACC어린이가을담은체 — 국립아시아문화전당, 공공누리 제1유형(출처표시) */
+  /* 원본: ACC 글꼴 OTF (2021, acc.go.kr) → 웹용 WOFF2 변환본 자체 호스팅 */
+  @font-face{
+    font-family:"ACC어린이가을담은체";
+    src:url("fonts/ACCchildrenfall.woff2") format("woff2");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
   :root{
     --bg:#F2F6FC;
     --surface:#FFFFFF;
@@ -33,14 +42,15 @@
     background:
       radial-gradient(1000px 420px at 50% -180px, #DCEAFF 0%, rgba(220,234,255,0) 72%),
       var(--bg);
-    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
-      "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-family:"ACC어린이가을담은체", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
     font-size:14.5px;
     line-height:1.45;
     -webkit-font-smoothing:antialiased;
     -webkit-tap-highlight-color:transparent;
   }
   button{font:inherit;color:inherit}
+  input,select,textarea{font-family:inherit}
   [hidden]{display:none !important}
   :focus-visible{outline:2px solid rgba(47,111,228,.55);outline-offset:2px}
 
@@ -269,6 +279,8 @@
   .link-btn.data-btn:hover{background:#E2EDFC;color:#1F4E8C}
   .foot-break{display:none}
   .sep{color:#C7D4E1;font-size:11px}
+  .font-credit{flex-basis:100%;margin-top:6px;text-align:center;font-size:10.5px;
+    color:#93A5B8;font-weight:600;letter-spacing:-.01em;line-height:1.5}
 
   /* ---------- 연차 ---------- */
   .day-tools{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex:none;align-self:center;min-width:0}
@@ -583,6 +595,7 @@
     <button type="button" class="link-btn" id="btnSample">샘플로 되돌리기</button>
     <span class="sep" aria-hidden="true">·</span>
     <button type="button" class="link-btn" id="btnClear">전체 비우기</button>
+    <span class="font-credit">서체: ACC어린이가을담은체 (국립아시아문화전당)</span>
   </div>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
 </main>

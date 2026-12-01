@@ -10,6 +10,15 @@
 <meta name="description" content="매장에서 함께 보는 주간·월간 알바 근무표">
 <title>jackson</title>
 <style>
+  /* ACC어린이가을담은체 — 국립아시아문화전당, 공공누리 제1유형(출처표시) */
+  /* 원본: ACC 글꼴 OTF (2021, acc.go.kr) → 웹용 WOFF2 변환본 자체 호스팅 */
+  @font-face{
+    font-family:"ACC어린이가을담은체";
+    src:url("fonts/ACCchildrenfall.woff2") format("woff2");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
   :root{
     --bg:#FFF8F1;
     --surface:#FFFFFF;
@@ -30,13 +39,14 @@
     background:
       radial-gradient(1100px 460px at 50% -140px, #FFEBDD 0%, rgba(255,235,221,0) 70%),
       var(--bg);
-    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
-      "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-family:"ACC어린이가을담은체", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
     font-size:15px;
     line-height:1.45;
     -webkit-font-smoothing:antialiased;
   }
   button{font:inherit;color:inherit}
+  input,select,textarea{font-family:inherit}
   [hidden]{display:none !important}
   .view[hidden]{display:none !important}
 
@@ -290,6 +300,8 @@
   }
   .linkbtn{border:0;background:none;padding:0 2px;font:inherit;color:#B23A1B;
     text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .credit-line{display:block;margin-top:5px;font-size:10px;font-weight:600;
+    color:#BFAF9F;letter-spacing:-.01em;line-height:1.5;white-space:normal}
 
   /* ---------- 모달 ---------- */
   .overlay{
@@ -545,6 +557,7 @@
   <button class="linkbtn" type="button" id="resetBtn">샘플로 되돌리기</button>
   <span aria-hidden="true">·</span>
   <button class="linkbtn" type="button" id="clearBtn">전체 비우기</button>
+  <span class="credit-line">서체: ACC어린이가을담은체 (국립아시아문화전당)</span>
 </p>
 
 <button class="fab" type="button" id="fabAdd" aria-label="근무 추가">+</button>
