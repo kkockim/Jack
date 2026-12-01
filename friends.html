@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#FFF8F1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="22년 지기 도감">
+<meta name="apple-mobile-web-app-title" content="상지05">
 <meta name="description" content="22년 지기 친구들의 숨은 능력치를 포켓몬 카드로. 링크만 열면 누구나 평가하고 한줄평을 남길 수 있어요.">
-<title>22년 지기 도감</title>
+<title>상지05</title>
 <style>
   /* ACC어린이가을담은체 — 국립아시아문화전당, 공공누리 제1유형(출처표시) */
   @font-face{
@@ -30,7 +30,7 @@
     --radius:18px;
     --shadow:0 1px 2px rgba(104,64,40,.05), 0 8px 22px rgba(104,64,40,.07);
     --font-title:"ACC어린이가을담은체", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-    --font-sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    --font-sans:"ACC어린이가을담은체", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -372,7 +372,7 @@
   <div class="bar">
     <div class="brand">
       <span class="mark" aria-hidden="true">⚡</span>
-      <h1>22년 지기 도감</h1>
+      <h1>상지05</h1>
     </div>
     <div class="bar-actions">
       <button class="btn primary small" data-act="add-friend">＋ 친구 등록</button>
@@ -401,7 +401,7 @@
 
 <footer class="credit">
   <div>서체: ACC어린이가을담은체 (국립아시아문화전당)</div>
-  <div style="margin-top:4px">22년 지기 도감 · 저장하면 바로 모두에게 반영돼요</div>
+  <div style="margin-top:4px">상지05 · 저장하면 바로 모두에게 반영돼요</div>
 </footer>
 
 <div class="overlay" id="ov" hidden>
@@ -425,7 +425,7 @@
   var LOCAL_KEY = 'friends_dex_local_v1';
   var POLL_MS = 3000;
   var FONT_TITLE = '"ACC어린이가을담은체","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-  var FONT_SANS = '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
+  var FONT_SANS = '"ACC어린이가을담은체",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
 
   var DEFAULT_STATS = ['지각력', '잠수력', '팩폭력', '주량·주사', '충동력', '개그력'];
 
@@ -937,7 +937,7 @@
         '<ul class="comments">' + commentsHTML + '</ul>' +
       '</div>' +
       '<div class="cfoot"><span>' + (agg.n ? '<b>' + agg.n + '명</b> 평가' : '아직 평가 없음') + '</span>' +
-        '<span>22년 지기 도감</span></div>' +
+        '<span>상지05</span></div>' +
       '</article>';
   }
 
@@ -1574,7 +1574,22 @@
     return 'rgba(' + r + ',' + gg + ',' + b + ',' + a + ')';
   }
 
+  /* 캔버스에 그리기 전에 웹폰트(ACC어린이가을담은체)가 실제로 준비될 때까지 기다린다 */
+  async function ensureFonts() {
+    if (!document.fonts) return;
+    try {
+      await Promise.all([
+        document.fonts.load('400 16px "ACC어린이가을담은체"'),
+        document.fonts.load('700 16px "ACC어린이가을담은체"'),
+        document.fonts.load('800 16px "ACC어린이가을담은체"'),
+        document.fonts.load('900 16px "ACC어린이가을담은체"')
+      ]);
+      if (document.fonts.ready) await document.fonts.ready;
+    } catch (e) {}
+  }
+
   async function renderCardCanvas(f) {
+    await ensureFonts();
     var S = 2, W = 380, PAD = 20, IW = W - PAD * 2;
     var a = ATTRS[f.attr];
     var labels = statLabels();
@@ -1744,7 +1759,7 @@
     g.textAlign = 'left';
     g.fillText((agg.n ? agg.n + '명 평가' : '아직 평가 없음'), x, y);
     g.textAlign = 'right';
-    g.fillText('22년 지기 도감', x + IW, y);
+    g.fillText('상지05', x + IW, y);
     var contentH = Math.ceil(y + 34);
 
     /* 완성본: 둥근 모서리 + 홀로그램 배경 + 내용 */
@@ -1817,7 +1832,6 @@
     if (!f) { toast('카드가 없어요'); return; }
     toast('카드를 그리는 중…');
     try {
-      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
       var canvas = await renderCardCanvas(f);
       canvas.toBlob(function (blob) {
         if (!blob) { toast('이미지를 만들지 못했어요'); return; }
@@ -1866,7 +1880,7 @@
     if (!lastExport) return;
     try {
       var file = new File([lastExport.blob], lastExport.name, { type: 'image/png' });
-      await navigator.share({ files: [file], title: '22년 지기 도감' });
+      await navigator.share({ files: [file], title: '상지05' });
     } catch (e) {
       downloadPNG();
     }
