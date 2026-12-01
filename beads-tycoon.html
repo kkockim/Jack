@@ -573,7 +573,6 @@ let selectedColor = null;
 const iron = {holding:false, g:0};
 let nextT = null, lastWrong = 0, toastT = null;
 const drag = {on:false, last:''};
-let miniToken = 0;
 
 /* ================= 유틸 ================= */
 function needXp(lv){ return 70 + (lv-1)*45; }
@@ -862,7 +861,18 @@ function ironBurnHold(){
 }
 
 /* ================= 결과 ================= */
+function ironAbort(){
+  if(!iron.holding) return;
+  iron.holding = false;
+  SFX.sizzleStop();
+  ironBtn.classList.remove('pressing');
+  ironBtn.textContent = '🔥 다리미 꾹 누르기';
+  iron.g = 0;
+}
+
 function perfect(){
+  if(!order || order.done) return;
+  if(order.pat.filled.size < order.pat.total) return;
   const p = order.p;
   const tip = Math.round(order.price * (0.30 + 0.06*S.up.staff));
   const gain = order.price + tip;
@@ -904,6 +914,7 @@ function burn(){
 function customerTimeout(){
   if(!order || order.done) return;
   order.done = true;
+  ironAbort();
   app.dataset.mode = 'fill';
   S.timeouts++; S.combo = 0;
   toast('😢 손님이 그냥 가버렸어요...', 1500);
@@ -996,6 +1007,7 @@ function newOrder(){
   paintProgress();
   paintPatience();
   app.dataset.mode = 'fill';
+  ironAbort();
   iron.g = 0;
   ironBtn.classList.remove('hot');
   fillLabelEl.textContent = '도안대로 알을 채워요';
