@@ -1622,7 +1622,7 @@
     g.restore();
     g.strokeStyle = a.main; g.lineWidth = 2;
     rr(g, x, y, IW, ph, 15); g.stroke();
-    y += ph + 18;
+    y += ph + 24;
 
     /* 레이더 */
     var R = 70, cx = W / 2, cy = y + R + 24;
@@ -1764,6 +1764,15 @@
     holo.addColorStop(.72, 'rgba(255,238,155,.62)');
     holo.addColorStop(1, 'rgba(255,150,215,.55)');
     o.fillStyle = holo;
+    o.fillRect(0, 0, W, contentH);
+
+    o.globalCompositeOperation = 'multiply';
+    var holo2 = o.createLinearGradient(W, 0, 0, contentH * 0.9);
+    holo2.addColorStop(0, 'rgba(255,238,246,.34)');
+    holo2.addColorStop(.35, 'rgba(234,246,255,.34)');
+    holo2.addColorStop(.66, 'rgba(238,255,242,.30)');
+    holo2.addColorStop(1, 'rgba(255,251,228,.34)');
+    o.fillStyle = holo2;
     o.fillRect(0, 0, W, contentH);
     o.restore();
 
