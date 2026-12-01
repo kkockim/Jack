@@ -1821,7 +1821,8 @@
   if(loaded){
     state = loaded;
   }else{
-    state = { version:1, items: sampleItems(), members: [], leaves: {} };
+    // 처음 열었을 때는 빈 일정으로 시작한다. 샘플은 '샘플로 되돌리기'로 불러온다.
+    state = { version:1, items: [], members: [], leaves: {} };
     saveStore();
   }
 
