@@ -125,8 +125,10 @@
   .cell{width:var(--cell);height:var(--cell);border-radius:50%;position:relative}
   .cell.hole::after{content:'';position:absolute;inset:45%;border-radius:50%;background:rgba(160,125,95,.10)}
   .cell.guide::before{
-    content:'';position:absolute;inset:23%;border-radius:50%;background:var(--bc);opacity:.55;
-    box-shadow:0 0 0 1.5px rgba(255,255,255,.6);
+    content:'';position:absolute;inset:21%;border-radius:50%;background:var(--bc);opacity:.16;
+  }
+  .cell.guide::after{
+    content:'';position:absolute;inset:21%;border-radius:50%;border:2px solid var(--bc);opacity:.72;
   }
   .cell.filled{
     background:radial-gradient(circle at 34% 27%,rgba(255,255,255,.9),rgba(255,255,255,0) 46%), var(--bc);
