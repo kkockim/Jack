@@ -578,8 +578,8 @@
   <section id="monthView" aria-label="월간 보기" hidden>
     <div class="month-card">
       <div class="month-dow" aria-hidden="true">
-        <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span>
-        <span class="sat">토</span><span class="sun">일</span>
+        <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span>
+        <span class="sat">토</span>
       </div>
       <div class="month-grid" id="monthGrid" role="grid" aria-label="월간 달력"></div>
     </div>
@@ -706,7 +706,7 @@
   'use strict';
 
   var STORE_KEY = 'production_schedule_v1';
-  var DOW = ['월','화','수','목','금','토','일'];
+  var DOW = ['일','월','화','수','목','금','토'];
   var PROCESSES = [
     { key:'캡슐과립', short:'캡슐', c:'#0EA5E9', s:'#E4F4FD', i:'#075985', b:'#BCE2F8' },
     { key:'정제과립', short:'정제', c:'#14B8A6', s:'#E2F7F4', i:'#0F766E', b:'#B7E9E3' },
@@ -752,10 +752,10 @@
   }
   function startOfWeek(d){
     var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    var idx = (x.getDay() + 6) % 7; // 0 = 월
+    var idx = x.getDay(); // 0 = 일요일 시작
     return addDays(x, -idx);
   }
-  function dowIdx(d){ return (d.getDay() + 6) % 7; }
+  function dowIdx(d){ return d.getDay(); }
   function weekOfMonth(d){
     var first = new Date(d.getFullYear(), d.getMonth(), 1);
     var gridStart = startOfWeek(first);
@@ -1012,8 +1012,8 @@
       var list = groups[ds] || [];
       var cls = 'day';
       if(ds === todayStr) cls += ' is-today';
-      if(i === 5) cls += ' is-sat';
-      if(i === 6) cls += ' is-sun';
+      if(i === 6) cls += ' is-sat';
+      if(i === 0) cls += ' is-sun';
       var blocks = list.length
         ? list.map(function(o){ return taskHTML(o); }).join('')
         : '<p class="day-empty">작업 없음</p>';
@@ -1085,8 +1085,8 @@
       var cls = 'mcell';
       if(out) cls += ' is-out';
       var dowN = dowIdx(cur);
-      if(dowN === 5) cls += ' is-sat';
-      if(dowN === 6) cls += ' is-sun';
+      if(dowN === 6) cls += ' is-sat';
+      if(dowN === 0) cls += ' is-sun';
       if(ds === todayStr) cls += ' is-today';
       if(ds === selectedDate) cls += ' is-selected';
 
